@@ -37,7 +37,7 @@ function BookingPage() {
     const startDateTime = new Date(`${formattedDate}T${selectedTime}:00`);
     const endDateTime = new Date(startDateTime.getTime() + 30 * 60000);
 
-    await axios.post("http://localhost:5000/api/bookings", {
+    await axios.post("https://calendly-clone-8p5t.onrender.com/api/bookings", {
 
       eventId:"65f000000000000000000001",       // event id from URL       // event id from URL
       inviteeName: name,

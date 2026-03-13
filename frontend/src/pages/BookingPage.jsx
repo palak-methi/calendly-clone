@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
 import axios from "axios";
+import { API } from "../api/api";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
 
@@ -37,7 +38,7 @@ function BookingPage() {
     const startDateTime = new Date(`${formattedDate}T${selectedTime}:00`);
     const endDateTime = new Date(startDateTime.getTime() + 30 * 60000);
 
-    await axios.post("https://calendly-clone-8p5t.onrender.com/api/bookings", {
+    await API.post("/bookings",  {
 
       eventId:"65f000000000000000000001",       // event id from URL       // event id from URL
       inviteeName: name,
